@@ -1,0 +1,15 @@
+# 官方插件：意见 × 版本。一行一条意见、一列是某个产物的一版；格子从线程上的回执与确认记录算出，不落库。
+# 放进工坊 views 的面板项里带上配置（{ comment-matrix: { artifact: app } }），不写进预设布局。
+entry: dist/index.js
+contributes:
+  - slot: "@kanyun-ai-infra/band-project/panels"
+    id: comment-matrix
+    title: 意见 × 版本
+    config:
+      artifact: { type: string, description: "按哪个产物的版本分列：写工坊 artifactTypes 的键（如 app）" }
+      groupBy:
+        type: string
+        enum: [none, openedOn]
+        enumNames: [不分组, 按提出的版本分组]
+        default: none
+        description: "openedOn：意见按它提出时的那一版分组"

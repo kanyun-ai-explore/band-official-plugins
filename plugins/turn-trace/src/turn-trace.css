@@ -1,0 +1,37 @@
+/*
+ * turn-trace 插件自己的外框（spec §3.6，随模块注入）：轨迹本体（圆点、步骤、流水、门禁那一行）的样式在
+ * `@kanyun-ai-infra/band-plugin-react` 的 AgentTrace 里随组件注入（类名 `band-plugin-react-trace-*`），
+ * 这里只剩插件接线画的东西：面板占位、滚动容器、花费归属那一行、空态。颜色只用 Band Design token。
+ * 滚动与外层留白只有这一层：组件不带（`.band-plugin-react-trace` 只画轨迹本身）。
+ */
+/* 放在标签页里时占满面板、内部滚动 */
+.band-turn-trace-pane {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+.band-turn-trace {
+  overflow: auto;
+  overscroll-behavior: contain;
+  min-height: 0;
+  padding: 4px 16px 12px;
+  display: grid;
+  gap: 10px;
+  align-content: start;
+  font-size: var(--fs-dense);
+}
+
+/* 最上面那一行：这一回合花的是谁的 key。一句话，窄面板里折行不截断（右栏只有三百来像素） */
+.band-turn-trace-spend {
+  margin: 0;
+  font-size: var(--fs-meta);
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+/* 空态与「还没读回来」 */
+.band-turn-trace-empty {
+  margin: 0;
+  color: var(--muted);
+}

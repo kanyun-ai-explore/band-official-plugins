@@ -1,0 +1,6 @@
+# 官方插件：外部文档
+entry: ./index.ts
+contributes:
+  - slot: "@kanyun-ai-infra/band-project/viewers"
+    id: external
+    title: 外部文档

@@ -1,0 +1,12 @@
+# 官方插件：阶段参数表单：按阶段 params 的 schema 渲染，改参数起（重新）运行
+entry: dist/index.js
+contributes:
+  - slot: "@kanyun-ai-infra/band-project/panels"
+    id: params-form
+    title: 阶段参数
+    config:
+      stage: { type: string, description: 只显示这个阶段的参数；不写时取第一个有参数的阶段 }
+  # 停靠区的阶段界面兜底：工坊没给阶段贡献 stage-views 时，有参数的阶段由表单接手
+  - slot: "@kanyun-ai-infra/band-project/stage-fallback"
+    id: stage-params
+    title: 阶段参数

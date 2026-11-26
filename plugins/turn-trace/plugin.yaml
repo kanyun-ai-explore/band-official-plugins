@@ -1,0 +1,6 @@
+# 官方插件：回合轨迹。展示回合的步骤、流水与用时；停止与重试仍走锁定插件 turn-bar。
+entry: dist/index.js
+contributes:
+  - slot: "@kanyun-ai-infra/band-project/panels"
+    id: turn-trace
+    title: 轨迹

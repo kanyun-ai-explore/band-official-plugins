@@ -1,0 +1,21 @@
+# 官方插件：产物列表：选中一个产物，查看器跟着换
+entry: dist/index.js
+# 扩展插槽（spec §10.2，形状见 2026-10-22-extension-slots）：
+# 产物名右边的角标，与版本名左边多出的列（各行对齐）；写了 artifact-type 只挂在这类产物上
+slots:
+  item.badges:
+    kind: list
+    scope: project
+    mount: true
+    fields:
+      artifact-type: { type: string, description: 只挂在这类产物上；不写挂在每个产物上 }
+  item.columns:
+    kind: list
+    scope: project
+    mount: true
+    fields:
+      artifact-type: { type: string, description: 只在这类产物那行画；别类产物那行留空格 }
+contributes:
+  - slot: "@kanyun-ai-infra/band-project/panels"
+    id: artifacts
+    title: 产物

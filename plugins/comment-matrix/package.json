@@ -1,0 +1,58 @@
+{
+  "name": "@kanyun-ai-infra/band-comment-matrix",
+  "version": "0.1.2",
+  "private": true,
+  "license": "Apache-2.0",
+  "description": "意见 × 版本：一行一条意见、一列是某个产物的一版，格子从线程上的回执与确认记录算出来",
+  "keywords": [
+    "意见",
+    "版本",
+    "对比",
+    "复验"
+  ],
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "plugin.yaml"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "check": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@kanyun-ai-infra/band-plugin-react": "^0.2.11",
+    "band-design": "^0.0.9"
+  },
+  "peerDependencies": {
+    "@kanyun-ai-infra/band-plugin-sdk": "^3.44.0",
+    "@kanyun-ai-infra/band-project": "*",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@kanyun-ai-infra/band-project": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@kanyun-ai-infra/band-plugin-sdk": "^3.44.0",
+    "@types/node": "^22.10.0",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "jsdom": "^26.1.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tsup": "^8.4.0",
+    "typescript": "5.9.3",
+    "vitest": "^4.0.17",
+    "yaml": "^2.6.1"
+  }
+}

@@ -1,0 +1,10 @@
+# 官方插件 @kanyun-ai-infra/band-viewer-external 的本地夹具工坊：单独导出成插件仓库后，band dev 起项目页、band check 查装配用，不发布、不进任何真实工坊。
+# 本仓库的插件由命令直接装上，不用写进 views.plugins。
+artifactTypes:
+  doc: { label: 外部文档 }
+roles:
+  owner: { label: 维护者, permissions: [comment, submit-change, confirm, approve] }
+views:
+  layout: flow
+  artifactTypes:
+    doc: { viewer: "@kanyun-ai-infra/band-viewer-external/external" }

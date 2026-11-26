@@ -1,0 +1,20 @@
+# 官方插件：实体集合
+entry: ./index.ts
+slots:
+  toolbar:
+    kind: list
+    scope: project
+    mount: false
+    fields:
+      label: { type: string }
+      dock: { type: string, description: 点击后打开本插件的哪个停靠位 }
+    required: [label]
+  # 每张实体卡字段表下面的一块：贡献挂界面（如角色在哪几个镜头里出场），owner 给这张卡的实体与 hideField
+  appearances:
+    kind: list
+    scope: project
+    mount: true
+contributes:
+  - slot: "@kanyun-ai-infra/band-project/viewers"
+    id: entity
+    title: 实体集合

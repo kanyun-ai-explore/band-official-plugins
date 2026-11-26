@@ -1,0 +1,144 @@
+/*
+ * band-params-form 的样式（spec §3.6，随模块注入）：阶段参数，单选做成可点的选项块。
+ * 类名以包名短名 `band-params-form` 为前缀；每条规则的优先级最多一个类（状态写在 :where() 里），
+ * 宿主与工坊用同等优先级、后加载即可覆盖。颜色只用 Band Design token；控件用 Band Design 的 .radio、.switch、.checkbox、.choice、.field。
+ */
+.band-params-form-body {
+  display: grid;
+  gap: 14px;
+  padding: 4px 12px 12px;
+}
+.band-params-form-field {
+  display: grid;
+  gap: 6px;
+}
+.band-params-form-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+/* 选项块：浅底不画框；选中的块与它的单选框用 Agent 蓝，悬停深一档 */
+.band-params-form-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px 4px 8px;
+  border-radius: 8px;
+  background: var(--fill);
+  font-size: var(--fs-ui);
+  line-height: 1.45;
+  cursor: pointer;
+  user-select: none;
+  transition: background var(--sixteenth) var(--ease);
+}
+.band-params-form-option:where(:hover) {
+  background: var(--fill-2);
+}
+.band-params-form-option:where(.on) {
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  --control: var(--accent);
+  --control-ink: var(--accent-ink);
+}
+.band-params-form-option:where(:has(:disabled)) {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+.band-params-form-option:where(:has(:disabled):hover) {
+  background: var(--fill);
+}
+.band-params-form-option:where(.on:has(:disabled):hover) {
+  background: var(--accent-soft);
+}
+/* 文本、数字输入：圈归 .field-host，里面的输入写 .field.bare（DESIGN.md「控件」）。
+   宽度还是短输入那档 360px；一行起、随内容长高的多行框在这条宽度里用满可用宽，高度由脚本量 */
+.band-params-form-input-host {
+  max-width: 360px;
+  padding: 6px 9px;
+  border-radius: var(--r);
+  background: var(--panel);
+  box-shadow: inset 0 0 0 1px var(--control-edge);
+  transition: box-shadow var(--sixteenth) var(--ease);
+}
+.band-params-form-input-host:where(:hover) {
+  box-shadow: inset 0 0 0 1px var(--muted);
+}
+.band-params-form-input-host:where(:has(.field[aria-invalid="true"])) {
+  box-shadow: inset 0 0 0 1px var(--bad);
+}
+.band-params-form-input-host:where(:has(.field:disabled)) {
+  background: var(--sunk);
+  box-shadow: inset 0 0 0 1px var(--rule);
+}
+/* 出错的红圈已经画在容器上：里面的 .bare 不再画自己那条红底线（否则一圈红框里再叠一条红线，走查 R2 P1-3）。
+   带上元素名抬高优先级，压过 tokens 里带 :focus 的那条 */
+.band-params-form-input-host > input.field.bare[aria-invalid="true"],
+.band-params-form-input-host > textarea.field.bare[aria-invalid="true"] {
+  box-shadow: none;
+}
+.band-params-form-input-host > .field.bare {
+  display: block;
+  width: 100%;
+  font-size: var(--fs-ui);
+  line-height: 1.55;
+}
+/* 一行起：多行框不靠 rows 撑高度，量出来多少就是多少；滚动条由脚本按内容是否超过上限切换。
+   宽度用满可用宽（短的数字输入还是 360px 那档） */
+.band-params-form-text-host {
+  max-width: none;
+}
+.band-params-form-text-host > textarea.field.bare {
+  min-height: 0;
+  max-height: 60vh;
+  field-sizing: fixed;
+  resize: none;
+  overflow-y: hidden;
+}
+.band-params-form-toggle {
+  justify-self: start;
+}
+/* 「我已知晓」：选了不可逆或有风险的值，在中性底上写清楚后果再勾（琥珀只给部署方案装的插件，参数表单可能由工坊装进来，不用）。
+   外层是 Band Design 的 .choice，盖它的字号与对齐，所以两个类 */
+.band-params-form-confirm.choice {
+  justify-self: start;
+  align-items: flex-start;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: var(--sunk);
+  font-size: var(--fs-dense);
+}
+.band-params-form-label {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  font-size: var(--fs-caption);
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+.band-params-form-required {
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--muted);
+}
+.band-params-form-hint {
+  font-size: var(--fs-dense);
+  color: var(--muted);
+}
+/* 别人已按新参数启动了这个阶段，而你改的还没提交 */
+.band-params-form-moved {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: var(--fs-dense);
+}
+.band-params-form-moved-text {
+  color: var(--muted);
+}
+.band-params-form-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}

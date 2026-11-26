@@ -1,0 +1,129 @@
+/*
+ * band-comment-matrix 的样式（spec §3.6，随模块注入）：意见 × 版本面板。
+ * 类名以包名短名 `band-comment-matrix` 为前缀；每条规则的优先级最多一个类（状态写在 :where() 里）。
+ * 表格版式用 Band Design 的 `.tbl` / `.tbl.dense` / `.tbl-wrap`，格子里的状态用 `.chip` 与 `.s-*`；
+ * 颜色只用 Band Design token，不画琥珀（views 装进来的面板，DESIGN.md「颜色」）。
+ */
+/* 放在标签页里时占满面板、内部滚动 */
+.band-comment-matrix-pane {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+.band-comment-matrix {
+  overflow: auto;
+  overscroll-behavior: contain;
+  min-height: 0;
+  padding: 4px 16px 12px;
+  display: grid;
+  gap: 10px;
+  align-content: start;
+  font-size: var(--fs-dense);
+}
+.band-comment-matrix-hint {
+  margin: 0;
+  color: var(--muted);
+}
+.band-comment-matrix-sum {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.band-comment-matrix-sub {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font-size: var(--fs-meta);
+  color: var(--muted);
+}
+.band-comment-matrix-delta {
+  margin: 0;
+  font-size: var(--fs-meta);
+  color: var(--muted);
+}
+
+/* 表格：第一列（意见）横向滚动时留在原位，长意见两行截断（完整内容在按钮 title 上） */
+.band-comment-matrix-tbl :where(th, td):first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: var(--panel);
+}
+.band-comment-matrix-tbl thead :where(th):first-child {
+  background: var(--sunk);
+}
+/* 行悬停的高亮要盖过上面那条 sticky 底色（两个类 + Band Design 的行规则靠顺序赢不了） */
+.band-comment-matrix-tbl tbody tr:hover td:first-child {
+  background: var(--fill);
+}
+.band-comment-matrix-tbl :where(td, th) {
+  vertical-align: top;
+  height: auto;
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+.band-comment-matrix-tbl :where(td):first-child {
+  min-width: 200px;
+  max-width: 320px;
+}
+.band-comment-matrix-th-sub {
+  display: block;
+  font-size: var(--fs-caption);
+  font-weight: 400;
+  color: var(--muted);
+}
+.band-comment-matrix-open {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  max-width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.band-comment-matrix-open:hover .band-comment-matrix-excerpt {
+  text-decoration: underline;
+}
+.band-comment-matrix-mark {
+  flex: none;
+  font-family: var(--mono);
+  font-size: var(--fs-meta);
+  color: var(--muted);
+}
+.band-comment-matrix-excerpt {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+.band-comment-matrix-author {
+  color: var(--muted);
+  white-space: nowrap;
+}
+.band-comment-matrix-none {
+  color: var(--muted);
+}
+/* 分组：一组一个 tbody，组标题是 tbody 第一行的 th（scope=rowgroup），整行一句「第 2 轮提的 3 条」，
+   比表头低一档；它不参与第一列贴左（跨列的一格没有横向滚动的意义），底色盖过上面那条 sticky 规则
+   （同权重、写在后面）。组与组之间补一条行线（Band Design 的 tbody 首行规则只管第一个 tbody）。 */
+.band-comment-matrix-group :where(th) {
+  background: var(--sunk);
+  color: var(--muted);
+  font-weight: 500;
+}
+.band-comment-matrix-group :where(th):first-child {
+  position: static;
+}
+.band-comment-matrix-group :where(.band-comment-matrix-th-sub) {
+  display: inline;
+  margin-left: 6px;
+}
+.band-comment-matrix-tbl tbody + tbody tr:first-child :where(td, th) {
+  box-shadow: inset 0 var(--hairline) 0 var(--rule);
+}

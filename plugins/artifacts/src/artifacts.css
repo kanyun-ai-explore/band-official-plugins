@@ -1,0 +1,118 @@
+/*
+ * band-artifacts 的样式（spec §3.6，随模块注入）：产物面板。
+ * 类名以包名短名 `band-artifacts` 为前缀；每条规则的优先级最多一个类（状态写在 :where() 里）。颜色只用 Band Design token。
+ */
+.band-artifacts {
+  padding: 0 8px 16px;
+  display: grid;
+  gap: 1px;
+}
+.band-artifacts-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--fs-row);
+  padding: 6px 8px;
+  border-radius: 8px;
+}
+.band-artifacts-row:where(:hover) {
+  background: var(--fill);
+}
+.band-artifacts-row:where([data-current]) {
+  background: var(--fill-2);
+  font-weight: 500;
+}
+/* 名字与角标一格：没有列时整行就是它加版本名 */
+.band-artifacts-main {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+/* 有列（item.columns）时整张表是网格，每行用 subgrid 共用列宽：名字一格占剩下的宽度，列与版本名按内容取宽 */
+.band-artifacts:where([data-cols]) {
+  grid-template-columns: minmax(0, 1fr) repeat(var(--band-artifacts-cols), auto) auto;
+}
+:where(.band-artifacts[data-cols]) > .band-artifacts-row {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  column-gap: 8px;
+}
+/* 一列一格：浮在整行的点击区上面（里面可以有按钮）；一行放不下时省略，不撑开行 */
+.band-artifacts-col {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  max-width: 8em;
+  overflow: hidden;
+  font-size: var(--fs-meta);
+  font-weight: 400;
+  white-space: nowrap;
+  color: var(--muted);
+}
+.band-artifacts-cell {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+/* 产物名是按钮；它的点击区（::after）铺满整行，点版本名也选中。角标叠在点击区上面，自己能点 */
+.band-artifacts-item {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  background: none;
+  border: 0;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+}
+.band-artifacts-item::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 8px;
+}
+.band-artifacts-item:where(:focus-visible) {
+  outline: none;
+}
+.band-artifacts-item:where(:focus-visible)::after {
+  box-shadow: 0 0 0 2px var(--accent);
+}
+/* 角标保持短小：一行，放不下省略，不撑开行 */
+.band-artifacts-badges {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 50%;
+  overflow: hidden;
+  font-size: var(--fs-meta);
+  font-weight: 400;
+  white-space: nowrap;
+}
+.band-artifacts-badge {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+}
+/* 贡献这一行什么也没画时不占位（不留 gap） */
+.band-artifacts-badge:where(:empty, :has(> .band-react-surface:empty)) {
+  display: none;
+}
+.band-artifacts-label {
+  flex: none;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: var(--fs-dense);
+}

@@ -1,0 +1,11 @@
+# 官方插件 @kanyun-ai-infra/band-turn-trace 的本地夹具工坊：单独拷出这个插件目录后，band dev 起项目页、band check 查装配用，不发布、不进任何真实工坊。
+# 本目录的插件由命令直接装上，不用写进 views.plugins。换包名时把这里的包名一起换掉。
+artifactTypes:
+  demo: { label: 示例产物 }
+roles:
+  owner: { label: 维护者, permissions: [comment, submit-change, confirm, approve] }
+views:
+  layout: flow
+  panels: { right: ["@kanyun-ai-infra/band-turn-trace/turn-trace"] }
+  artifactTypes:
+    demo: { viewer: text }
