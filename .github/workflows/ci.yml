@@ -1,0 +1,32 @@
+# 本仓 CI：只用 registry.npmjs.org 上的公开包，逐单元跑 install / tsc / build / test / band check（脚本见 .github/ci/verify.mjs）。
+# 这份文件由 Band 主仓单向导出，在本仓直接改会在下次导出时被盖掉。
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: verify
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - name: 逐单元校验
+        run: node .github/ci/verify.mjs

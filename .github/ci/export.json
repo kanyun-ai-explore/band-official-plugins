@@ -1,0 +1,44 @@
+{
+  "bandCli": "0.2.11",
+  "npm": {
+    "version": "11.21.2",
+    "integrity": "sha512-7HPApk+AflMUavSseL1Pm6CnYqMIHk53x+KmuhqmTDqPkjPMgxIpTPcTqsE91EKNw4gFBJV9fnXiSdGm1DXq9A=="
+  },
+  "units": [
+    {
+      "type": "plugin",
+      "id": "artifacts",
+      "dir": "plugins/artifacts"
+    },
+    {
+      "type": "plugin",
+      "id": "comment-matrix",
+      "dir": "plugins/comment-matrix"
+    },
+    {
+      "type": "plugin",
+      "id": "memory",
+      "dir": "plugins/memory"
+    },
+    {
+      "type": "plugin",
+      "id": "params-form",
+      "dir": "plugins/params-form"
+    },
+    {
+      "type": "plugin",
+      "id": "turn-trace",
+      "dir": "plugins/turn-trace"
+    },
+    {
+      "type": "plugin",
+      "id": "viewer-entity",
+      "dir": "plugins/viewer-entity"
+    },
+    {
+      "type": "plugin",
+      "id": "viewer-external",
+      "dir": "plugins/viewer-external"
+    }
+  ]
+}

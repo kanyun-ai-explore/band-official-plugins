@@ -1,6 +1,6 @@
 {
   "name": "@kanyun-ai-infra/band-artifacts",
-  "version": "0.2.3",
+  "version": "0.2.4",
   "private": true,
   "license": "Apache-2.0",
   "description": "产物列表：列出项目的产物，点一个在中间打开，意见栏跟着筛选",
@@ -30,7 +30,7 @@
     "@kanyun-ai-infra/band-plugin-react": "^0.2.11"
   },
   "peerDependencies": {
-    "@kanyun-ai-infra/band-plugin-sdk": "^3.44.0",
+    "@kanyun-ai-infra/band-plugin-sdk": "^3.45.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "@kanyun-ai-infra/band-project": "*"
@@ -41,7 +41,7 @@
     }
   },
   "devDependencies": {
-    "@kanyun-ai-infra/band-plugin-sdk": "^3.44.0",
+    "@kanyun-ai-infra/band-plugin-sdk": "^3.45.0",
     "@types/node": "^22.10.0",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",

@@ -20,7 +20,7 @@
   },
   "devDependencies": {
     "@kanyun-ai-infra/band-plugin-testbed": "^0.1.3",
-    "@kanyun-ai-infra/band-plugin-sdk": "^3.44.0",
+    "@kanyun-ai-infra/band-plugin-sdk": "^3.45.0",
     "@types/node": "^22.10.0",
     "jsdom": "^26.1.0",
     "typescript": "5.9.3",
@@ -28,7 +28,7 @@
     "yaml": "^2.6.1"
   },
   "peerDependencies": {
-    "@kanyun-ai-infra/band-plugin-sdk": "^3.44.0",
+    "@kanyun-ai-infra/band-plugin-sdk": "^3.45.0",
     "@kanyun-ai-infra/band-project": "*"
   },
   "peerDependenciesMeta": {

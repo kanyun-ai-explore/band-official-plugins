@@ -1,0 +1,59 @@
+{
+  "name": "@kanyun-ai-infra/band-memory",
+  "version": "0.1.2",
+  "private": true,
+  "license": "Apache-2.0",
+  "description": "项目记忆页：Agent 记下的约定、习惯和术语，人可以改；历史里看每一版、撤回或恢复",
+  "keywords": [
+    "记忆",
+    "项目设置",
+    "约定"
+  ],
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "plugin.yaml"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "check": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "band-design": "^0.0.9",
+    "@kanyun-ai-infra/band-contracts": "^0.1.15",
+    "@kanyun-ai-infra/band-plugin-react": "^0.2.11"
+  },
+  "peerDependencies": {
+    "@kanyun-ai-infra/band-plugin-sdk": "^3.45.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "@kanyun-ai-infra/band-settings": "*"
+  },
+  "peerDependenciesMeta": {
+    "@kanyun-ai-infra/band-settings": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@kanyun-ai-infra/band-plugin-sdk": "^3.45.0",
+    "@testing-library/react": "^16.3.0",
+    "@types/node": "^22.10.0",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "jsdom": "^29.1.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tsup": "^8.4.0",
+    "typescript": "5.9.3",
+    "vitest": "^4.0.17",
+    "yaml": "^2.6.1"
+  }
+}

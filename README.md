@@ -70,6 +70,7 @@ band dev @your-team/hello-panel
 | 流程 | [`params-form`](plugins/params-form) | 阶段开始前的参数表单，可改参数重跑 |
 | 流程 | [`turn-trace`](plugins/turn-trace) | 回合轨迹：一个回合是怎么一步步做出来的 |
 | 项目 | [`artifacts`](plugins/artifacts) | 产物列表 |
+| 项目 | [`memory`](plugins/memory) | 项目设置里的记忆分页 |
 
 锁定插件在 `locked/` 下，其余在 `plugins/` 下。这张表只列这次导出了的插件；还没过导出门禁的不在这里。
 

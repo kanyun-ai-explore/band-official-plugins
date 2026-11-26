@@ -1,0 +1,282 @@
+/*
+ * band-memory 的样式（随模块注入）：项目设置页的「记忆」分页。
+ * 类名以 band-memory 为前缀；每条规则的优先级最多一个类（状态写在 :where() 里）。颜色只用 Band Design token；
+ * 冲突提示用 --warn 系：记忆是设置页的分页，由部署方案装，可以用琥珀（spec §9.2）。
+ */
+.band-memory {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+}
+.band-memory-grid {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+.band-memory-versions {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 2px;
+}
+.band-memory-version {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  width: 100%;
+  border: 0;
+  background: none;
+  padding: 7px 10px;
+  border-radius: var(--r);
+  text-align: left;
+  color: inherit;
+  font: inherit;
+  font-size: var(--fs-row);
+  cursor: pointer;
+  transition: background var(--sixteenth) var(--ease);
+}
+:where(.band-memory-version) .av {
+  margin-top: 1px;
+}
+:where(.band-memory-version):hover {
+  background: var(--fill);
+}
+:where(.band-memory-version)[aria-current="true"] {
+  background: var(--fill-2);
+}
+:where(.band-memory-version):focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--accent);
+}
+.band-memory-fname {
+  display: grid;
+  gap: 1px;
+  min-width: 0;
+}
+.band-memory-fname > span:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.band-memory-fname > span + span {
+  font-size: var(--fs-meta);
+  color: var(--muted);
+}
+.band-memory-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  justify-self: start;
+  border: 0;
+  background: none;
+  padding: 6px 10px;
+  border-radius: var(--r);
+  color: var(--muted);
+  font: inherit;
+  font-size: var(--fs-ui);
+  cursor: pointer;
+}
+:where(.band-memory-link):hover:not(:disabled) {
+  background: var(--fill);
+  color: var(--ink);
+}
+:where(.band-memory-link):focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--accent);
+}
+.band-memory-link:where(:disabled) {
+  color: var(--muted);
+  opacity: 0.42;
+  cursor: default;
+}
+.band-memory-link {
+  padding: 2px 4px;
+  margin-left: -4px;
+  color: var(--accent-text);
+}
+.band-memory-hint {
+  display: grid;
+  gap: 4px;
+  padding: 8px 10px;
+  font-size: var(--fs-meta);
+  line-height: 1.6;
+  color: var(--muted);
+}
+.band-memory-hint code,
+.band-memory-edithead code,
+.band-memory-changehead code {
+  font-family: var(--mono);
+  font-size: var(--fs-meta);
+}
+.band-memory-over {
+  color: var(--bad);
+}
+/* `/new` 页的文件名：和文件列表一样用等宽字 */
+input.band-memory-newinput {
+  font-family: var(--mono);
+  font-size: var(--fs-dense);
+}
+/* —— 编辑卡 —— */
+.band-memory-edit {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  background: var(--panel);
+  border-radius: var(--r-lg);
+  box-shadow: var(--shadow-card);
+  padding: 12px 14px;
+}
+.band-memory-edithead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: var(--fs-dense);
+  color: var(--muted);
+}
+.band-memory-edithead code,
+.band-memory-edithead b {
+  color: var(--ink);
+  font-weight: 500;
+}
+/* 只读的显示面（M3-47）：按 Markdown 渲染，沉底示意只读；高行数时框内滚，不撑高页面 */
+.band-memory-view {
+  max-height: 60vh;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 12px 14px;
+  border-radius: var(--r);
+  background: var(--sunk);
+}
+.band-memory-editfoot {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.band-memory-spacer {
+  flex: 1;
+}
+.band-memory-removed {
+  display: grid;
+  justify-items: start;
+  gap: 6px;
+  padding: 18px 14px;
+  border-radius: var(--r);
+  background: var(--bad-soft);
+  font-size: var(--fs-row);
+}
+.band-memory-removed span {
+  color: var(--muted);
+}
+.band-memory-err {
+  font-size: var(--fs-dense);
+  color: var(--bad);
+}
+/* —— 提示条 —— */
+.band-memory-note,
+.band-memory-notice {
+  display: block;
+  font-size: var(--fs-ui);
+  color: var(--muted);
+}
+.band-memory-notice:where(.ok) {
+  color: var(--ok);
+}
+.band-memory-notice:where(.bad) {
+  color: var(--bad);
+}
+.band-memory-stale {
+  display: grid;
+  gap: 4px;
+  padding: 12px 14px;
+  border-radius: var(--r-lg);
+  background: var(--warn-soft);
+  font-size: var(--fs-row);
+}
+.band-memory-stale b {
+  font-weight: 500;
+}
+.band-memory-stale span {
+  color: var(--muted);
+}
+.band-memory-stale-acts {
+  display: flex;
+  gap: 6px;
+  justify-content: flex-end;
+  margin-top: 4px;
+}
+.band-memory-faint {
+  font-size: var(--fs-dense);
+  color: var(--muted);
+}
+/* —— 历史 —— */
+.band-memory-history {
+  display: grid;
+  gap: 12px;
+}
+.band-memory-change {
+  display: grid;
+  gap: 6px;
+}
+.band-memory-changehead {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  font-size: var(--fs-dense);
+  color: var(--muted);
+}
+.band-memory-changehead code {
+  color: var(--ink);
+}
+.band-memory-diff {
+  font-family: var(--mono);
+  font-size: var(--fs-meta);
+  line-height: 1.7;
+  border-radius: var(--r);
+  background: var(--sunk);
+  padding: 6px 0;
+  overflow-x: auto;
+}
+.band-memory-line {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr);
+  padding-right: 10px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.band-memory-line > span:first-child {
+  text-align: center;
+  color: var(--muted);
+  user-select: none;
+}
+.band-memory-line:where(.add) {
+  background: var(--ok-soft);
+}
+.band-memory-line:where(.del) {
+  background: var(--bad-soft);
+}
+.band-memory-line:where(.del) > span:last-child {
+  text-decoration: line-through;
+  text-decoration-color: color-mix(in srgb, var(--bad) 50%, transparent);
+}
+.band-memory-fold {
+  padding: 2px 10px 2px 22px;
+  color: var(--muted);
+}
+/* —— 状态 —— */
+.band-memory-state {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  padding: 56px 16px;
+  text-align: center;
+}
+@media (max-width: 720px) {
+  .band-memory-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

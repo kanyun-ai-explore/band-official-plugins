@@ -1,0 +1,10 @@
+# 官方插件：项目记忆页（agent-memory §8）。往项目设置页（band-settings）的 tabs 贡献「记忆」分页：
+# 文件列表 + 编辑、历史与差异、撤回与恢复。数据全走 ctx.memory。
+entry: dist/index.js
+contributes:
+  - slot: "@kanyun-ai-infra/band-settings/tabs"
+    id: tab
+    tab: memory
+    title: 记忆
+    group: Agent
+    order: 30
