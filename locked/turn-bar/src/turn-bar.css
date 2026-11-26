@@ -1,0 +1,263 @@
+/*
+ * band-turn-bar 的样式（spec §3.6，随模块注入）：回合栏。
+ * 类名以包名短名 `band-turn-bar` 为前缀；每条规则的优先级最多一个类（状态写在 :where() 里）。颜色只用 Band Design token。
+ * 状态胶囊用 Band Design 组件类（.chip / .s-running / .s-queued），由宿主保证加载（spec §3.6）。
+ */
+.band-turn-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: var(--fs-ui);
+  /* 「已用 1 分 25 秒」每秒走、回合号与版本号：等宽数字，走表时字不左右晃（走查 R4 P2-2） */
+  font-variant-numeric: tabular-nums;
+}
+.band-turn-bar-last {
+  font-size: var(--fs-dense);
+  color: var(--muted);
+}
+.band-turn-bar-model-mobile {
+  display: none;
+}
+.band-turn-bar-steps {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.band-turn-bar-step {
+  font-size: var(--fs-caption);
+  padding: 0 7px;
+  border-radius: 5px;
+  background: var(--fill);
+  color: var(--muted);
+  line-height: 1.7;
+}
+.band-turn-bar-step:where(.done) {
+  color: var(--ok);
+}
+.band-turn-bar-step:where(.now) {
+  color: var(--accent-text);
+  background: var(--accent-soft);
+  font-weight: 500;
+}
+.band-turn-bar-spacer {
+  flex: 1;
+}
+.band-turn-bar-now {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--fs-dense);
+  color: var(--ink);
+}
+.band-turn-bar-now :where(code) {
+  font-family: var(--mono);
+  color: var(--muted);
+}
+/* 自动工作在重试（C69）：中性说明，不是「需要你」 */
+.band-turn-bar-attempt {
+  font-size: var(--fs-dense);
+  color: var(--muted);
+}
+/* 「比平时久（通常约 X）」：琥珀字说「该看一眼了」，说事实不吓人 */
+.band-turn-bar-slow {
+  font-size: var(--fs-dense);
+  color: var(--warn);
+}
+/* 停派说明（C69）：跟在上一回合那行后面 */
+.band-turn-bar-stall {
+  color: var(--warn);
+}
+.band-turn-bar-log {
+  font-family: var(--mono);
+  font-size: var(--fs-caption);
+  color: var(--muted);
+  max-height: 120px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: var(--sunk);
+  border-radius: 8px;
+  margin: 0;
+  padding: 8px 10px;
+  list-style: none;
+  white-space: pre-wrap;
+}
+.band-turn-bar-releases {
+  flex-basis: 100%;
+  display: grid;
+  gap: 6px;
+}
+.band-turn-bar-release {
+  overflow-wrap: anywhere;
+}
+.band-turn-bar-release :where(a) {
+  color: var(--accent-text);
+}
+/* 失败原因后面的「交给 Rondo」：一句话里的可点词，和线程上那个按钮是同一个动作 */
+.band-turn-bar-hand {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  color: var(--accent-text);
+  cursor: pointer;
+}
+.band-turn-bar-hand:where(:hover:not(:disabled)) {
+  text-decoration: underline;
+}
+.band-turn-bar-hand:where(:disabled) {
+  color: var(--muted);
+  cursor: default;
+}
+
+/*
+ * 窄屏两行：第一行回合与这一句（不写「已用」，状态消息里有），第二行操作——「停止」/「重试」和队列的「排队 N 条」并排。
+ * 宿主（band-project）在窄屏把回合栏的挂载点做成不占盒子，这里的元素和队列按钮排在同一个折行容器里：
+ * 回合栏自己也不占盒子，空隙占满一行把操作推到第二行，流水排在队列按钮后面。
+ */
+@media (max-width: 860px) {
+  .band-turn-bar-model-source {
+    display: none;
+  }
+  .band-turn-bar-model-mobile {
+    display: block;
+    position: relative;
+    color: var(--muted);
+    font-size: var(--fs-dense);
+  }
+  /* 不要三角：它是一颗按钮，不是折叠段落（走查 R2 P1-4 的「▶ 模型」） */
+  .band-turn-bar-model-mobile > summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 0 6px;
+  }
+  .band-turn-bar-model-mobile > summary::-webkit-details-marker {
+    display: none;
+  }
+  .band-turn-bar-wide {
+    display: none;
+  }
+  .band-turn-bar-model-mobile > span {
+    position: absolute;
+    bottom: 100%;
+    right: 0;
+    z-index: 20;
+    display: grid;
+    gap: 6px;
+    padding: 8px;
+    white-space: nowrap;
+    background: var(--panel);
+    border-radius: var(--r-lg);
+    box-shadow: var(--shadow-pop);
+  }
+  .band-turn-bar {
+    display: contents;
+  }
+  .band-turn-bar-spacer {
+    flex: 1 1 auto;
+  }
+  /* 有「在做什么」时空隙占满一整行、高度为零，把操作推到第二行，第一行整行给回合号和这一句。
+   * 不推的话这一句的基准宽是 0，第一行放得下操作时它被挤成「Ron…」（走查 R2 P1-4）；负边距抵掉多出来的一道行距 */
+  .band-turn-bar-spacer:where(.band-turn-bar-now ~ *) {
+    flex-basis: 100%;
+    height: 0;
+    margin-top: -6px;
+  }
+  .band-turn-bar-now {
+    flex: 1 1 0;
+  }
+  .band-turn-bar-elapsed {
+    display: none;
+  }
+  /* 「上一版 vN（…交付）」窄屏不写：版本在页头，这一行的宽度先给「在做什么」，不然挤成「Ron…」（走查 R2 P1-4） */
+  .band-turn-bar-prev {
+    display: none;
+  }
+  /* 步骤排到分行空隙之后，和操作同一行：留在第一行会折成单独一行，加上空隙行就成了三行 */
+  .band-turn-bar-steps {
+    order: 1;
+    flex: 1 1 0;
+    min-width: 0;
+    flex-wrap: nowrap;
+    overflow: hidden;
+  }
+  /* 窄屏只留当前这一步，不让几枚步骤挤成一字一行；全部步骤在主区的进度卡里 */
+  .band-turn-bar-step {
+    flex: none;
+    white-space: nowrap;
+  }
+  .band-turn-bar-step:not(.now) {
+    display: none;
+  }
+  .band-turn-bar-log {
+    order: 1;
+    flex-basis: 100%;
+  }
+}
+/* 排障链接（O6）：辅助入口，说明字号、与旁边「模型：…」同一种灰，悬停才变墨，不抢回合状态（走查 R4 P1-10：常驻蓝字是底栏的噪声） */
+.band-turn-bar-trace {
+  font-size: var(--fs-dense);
+  color: var(--muted);
+  text-underline-offset: 2px;
+  transition: color var(--sixteenth) var(--ease);
+}
+.band-turn-bar-trace:hover {
+  color: var(--ink);
+}
+.band-turn-bar-note {
+  font-size: var(--fs-meta);
+  color: var(--muted);
+}
+/* 触屏：「停止」「重试」「流水」视觉不变，点击区扩到至少 44px */
+@media (pointer: coarse) {
+  .band-turn-bar :where(.btn) {
+    position: relative;
+  }
+  .band-turn-bar :where(.btn)::after {
+    content: "";
+    position: absolute;
+    inset: 50% 0 auto;
+    min-height: 44px;
+    transform: translateY(-50%);
+  }
+}
+/* 「上一版 …」接在已用时间后面，前面补一个分隔点（样张 ④）；点放在样式里，文字里不带 */
+.band-turn-bar-prev::before {
+  content: "· ";
+}
+
+.band-turn-bar-recovery {
+  color: var(--accent-text);
+}
+
+.band-turn-bar-actions {
+  padding: 8px 12px;
+  border-top: 1px solid var(--rule);
+}
+.band-turn-bar-actions ol {
+  display: grid;
+  gap: 6px;
+  padding: 6px 0 0;
+  margin: 0;
+  list-style: none;
+  max-height: 180px;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.band-turn-bar-actions li {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+}
+.band-turn-bar-actions code {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.band-turn-bar-actions time {
+  color: var(--muted);
+  font-size: var(--fs-meta);
+  white-space: nowrap;
+}

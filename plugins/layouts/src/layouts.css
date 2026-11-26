@@ -1,0 +1,294 @@
+/*
+ * band-layouts 的样式（spec §3.6，随模块注入）：四种布局共用的区域骨架。
+ * 类名以包名短名 `band-layouts` 为前缀，每条规则的优先级最多一个类，状态与上下文写在 :where() 里，
+ * 同等优先级靠后的赢，所以通用的写在前、按布局与按面板的写在后。颜色只用 Band Design token。
+ * 区域带 `data-band-region`，条目带 `data-band-item`；根上带 `data-band-layout`（flow / chat / board / custom）。
+ */
+
+/*
+ * 主区与停靠区的挂载点只是包装，不占盒子：版本条、查看器和停靠区直接参与布局的 flex。
+ * 挂进来的 <style>、<script>、<link> 不算（插件自己塞的样式表要保持不显示），下同。
+ */
+.band-layouts-dock-host,
+.band-layouts-main > :where(:not(style, script, link)),
+.band-layouts-dock-host > :where(:not(style, script, link)) {
+  display: contents;
+}
+.band-layouts {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  background: var(--panel);
+}
+.band-layouts-middle {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+}
+/* 中栏是一张凹底卡片：顶区（流程条）在上，主区（版本条、查看器）在下 */
+.band-layouts-center {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 400px;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--sunk);
+}
+.band-layouts-main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+}
+.band-layouts-region {
+  display: flex;
+  gap: 8px;
+  min-width: 0;
+}
+.band-layouts-left,
+.band-layouts-right {
+  flex: 0 1 auto;
+  flex-direction: column;
+  min-width: 220px;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.band-layouts-left {
+  width: 260px;
+  padding-right: 8px;
+}
+.band-layouts-right {
+  width: 352px;
+  padding-left: 8px;
+}
+.band-layouts-top,
+.band-layouts-bottom {
+  flex-direction: row;
+}
+.band-layouts-top {
+  padding: 10px 14px 0;
+}
+/* 一栏里的几个条目还没都装上：先看不见（位置照排），都装上后一起出现，先到的不会再被后到的推下去
+   （useRegionSettling）。贴底的发送框不等 */
+.band-layouts-region:where([data-band-settling]) > .band-layouts-item {
+  visibility: hidden;
+}
+/* 区域里的条目按内容高度排，内容超出时各自滚动。
+   条目不写 overscroll-behavior: contain：它多数时候没东西可滚，contain 会把滚轮、触摸截在条目上，
+   传不到能滚的栏（Chrome 157 实测）；滚到头不漏到外层页面由栏的 contain 管 */
+.band-layouts-item {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+}
+.band-layouts-item > :where(.band-react-surface) {
+  flex: 1;
+  min-height: 0;
+}
+
+/* 意见栏占满右栏、内部滚动，动态压在下面限高；对话流占满左栏 */
+.band-layouts-item:where(
+    [data-band-item$="band-threads/threads"],
+    [data-band-item$="band-chat/chat"]
+  ) {
+  flex: 1;
+}
+.band-layouts-item:where(
+    [data-band-item$="band-threads/threads"],
+    [data-band-item$="band-chat/chat"]
+  )
+  > :where(:not(style, script, link)) {
+  display: flex;
+  flex-direction: column;
+}
+/* 区域末尾贴底的发送框：区域本身不滚，上面的面板（或标签页）占满剩下的高度、各自滚动 */
+.band-layouts-region:where([data-band-footer]) {
+  overflow: hidden;
+}
+.band-layouts-footer {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+}
+/* 发送框的 @ 候选、附件菜单从框上方弹出：这一格不能裁掉溢出，否则弹层看不见 */
+.band-layouts-item:where([data-band-item="collab.composer"]) {
+  overflow: visible;
+}
+.band-layouts-item:where([data-band-item$="band-activity/activity"]) {
+  max-height: 34%;
+  border-top: 1px solid var(--rule);
+}
+
+/* 右栏的标签页：标签一行在上，选中的面板占满剩下的高度、内部滚动 */
+/* TODO: 侧栏收起、展开时主区每帧改宽，这里的面板也跟着重排。实测给 .band-layouts-tabbed 加 `contain: layout style`，
+   CPU 降速 4 倍时超时帧少约四成（5 轮合计 74 → 47）；但 band-design 输入框的提示菜单是 position: fixed、不走 portal，
+   布局隔离会把它的定位基准从视口换成面板而错位。菜单改走顶层（popover / portal）后再加。 */
+.band-layouts-tabbed {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+.band-layouts-tabbar {
+  display: flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 6px 14px 6px 8px;
+}
+.band-layouts-tabpanel {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+.band-layouts-tabpanel:where([hidden]) {
+  display: none;
+}
+.band-layouts-item:where(.band-layouts-tabpanel > *) {
+  flex: 1;
+  max-height: none;
+  border-top: 0;
+}
+.band-layouts-item:where(.band-layouts-tabpanel > *) > :where(:not(style, script, link)) {
+  display: flex;
+  flex-direction: column;
+}
+
+/* chat 布局（建站、自由创作）：左栏对话流 + 锁定发送框，顶部流程条 */
+.band-layouts-left:where([data-band-layout="chat"] *) {
+  width: 372px;
+  overflow: hidden;
+}
+.band-layouts-right:where([data-band-layout="chat"] *) {
+  width: 300px;
+}
+
+/* 手机：一次只显示一栏。band-project 在页面根上标 data-mpane（left / center / right），这里收起另外两栏 */
+@media (max-width: 860px) {
+  .band-layouts-middle {
+    flex-direction: column;
+  }
+  /* 主区不设最小高度：项目页只占外壳剩余高度，横屏这类矮视口里 60vh 的底会把主区撑出去、
+     压在回合栏上；放不下时由主区里的查看器自己滚动 */
+  .band-layouts-center {
+    min-width: 0;
+    border-radius: 0;
+  }
+  .band-layouts-left,
+  .band-layouts-right {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    padding: 8px 16px;
+  }
+  .band-layouts-left:where([data-band-layout="chat"] *),
+  .band-layouts-right:where([data-band-layout="chat"] *) {
+    width: 100%;
+  }
+  /* 带贴底发送框的栏占满中间剩下的高度：发送框落在屏幕底部，上面的面板自己滚（对话为空时不浮在中间） */
+  .band-layouts-region:where([data-band-footer]) {
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+  .band-layouts-left:where([data-mpane="center"] *, [data-mpane="right"] *),
+  .band-layouts-right:where([data-mpane="center"] *, [data-mpane="left"] *),
+  .band-layouts-center:where([data-mpane="left"] *, [data-mpane="right"] *) {
+    display: none;
+  }
+}
+
+/* 右栏收起（项目入口稿 v11「四栏太挤」）：剩一条 44 宽的竖栏，主区接过宽度；发送框跟着面板一起不显示 */
+.band-layouts-right:where([data-band-collapsed]) {
+  width: 44px;
+  min-width: 44px;
+  padding-left: 0;
+}
+.band-layouts-footer:where([data-band-collapsed] > *) {
+  display: none;
+}
+/*
+ * 收起、展开那一下：栏宽滑过去，主区跟着让位或接过宽度（收起走 --ease-exit）。useRailMotion 只在这 --eighth 里挂 data-band-motion。
+ * 展开途中面板与发送框先不显示（不在一帧帧变宽的栏里反复换行），栏长好后淡入；收起后竖栏稍晚一拍淡入。
+ * 减少动态效果时宽度直接到位，只留淡入。
+ */
+/* 宽度属性只在收起、展开时变（窗口变窄是 flex 压缩，不改 width 属性），所以过渡一直挂着也不会让拖窗口变慢 */
+.band-layouts-right {
+  transition: width var(--eighth) var(--ease), min-width var(--eighth) var(--ease), padding
+    var(--eighth) var(--ease);
+}
+.band-layouts-right:where([data-band-collapsed]) {
+  transition-timing-function: var(--ease-exit);
+}
+.band-layouts-right:where([data-band-motion]) {
+  overflow: hidden;
+}
+/* 只在宽度真有过渡时藏（减少动态效果时 useRailMotion 也不进这个阶段，这里再兜一层） */
+@media (prefers-reduced-motion: no-preference) {
+  .band-layouts-tabpanel:where([data-band-motion="expanding"] *),
+  .band-layouts-footer:where([data-band-motion="expanding"] > *),
+  .band-layouts-tabbar:where([data-band-motion="expanding"] *) {
+    display: none;
+  }
+}
+.band-layouts-rail:where([data-band-motion="collapsing"] *) {
+  animation: band-swap var(--sixteenth) var(--ease) var(--sixteenth) both;
+}
+/* 切标签、展开后面板回来：新面板原地淡入（只淡入，不位移） */
+.band-layouts-tabpanel:where(:not([hidden])),
+.band-layouts-footer:where([data-band-region] > *),
+.band-layouts-tabbar:where(:not([hidden])) {
+  animation: band-swap var(--sixteenth) var(--ease);
+}
+@media (prefers-reduced-motion: reduce) {
+  .band-layouts-right {
+    transition: none;
+  }
+}
+.band-layouts-tabbar:where([hidden]) {
+  display: none;
+}
+.band-layouts-tabs {
+  flex: 1;
+  min-width: 0;
+}
+.band-layouts-collapse {
+  flex: none;
+  margin-left: 4px;
+}
+.band-layouts-rail {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding-top: 6px;
+}
+.band-layouts-rail-tab {
+  position: relative;
+}
+/* 竖栏图标上的数（意见数）：琥珀小圆，同页头「提意见」的数 */
+.band-layouts-rail-n {
+  position: absolute;
+  top: -3px;
+  right: -4px;
+  display: grid;
+  place-items: center;
+  min-width: 15px;
+  height: 15px;
+  padding: 0 3px;
+  border-radius: 999px;
+  background: var(--warn);
+  color: var(--panel);
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1;
+}

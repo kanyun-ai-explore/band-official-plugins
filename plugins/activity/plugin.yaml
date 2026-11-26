@@ -1,0 +1,6 @@
+# 官方插件：项目动态
+entry: dist/index.js
+contributes:
+  - slot: "@kanyun-ai-infra/band-project/panels"
+    id: activity
+    title: 动态

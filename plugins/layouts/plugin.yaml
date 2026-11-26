@@ -1,0 +1,29 @@
+# 官方插件：项目页的四种布局。每种布局带自己的预设面板，往 band-project 的 layout 插槽贡献；
+# 区域里摆什么由 band-project 算（预设 → 工坊 panels → 角色覆盖 → 锁定条目），这里只按区挂载。
+entry: dist/index.js
+contributes:
+  - slot: "@kanyun-ai-infra/band-project/layout"
+    id: flow
+    title: 流程
+    pane-left: 流程
+    pane-center: 产物
+    pane-right: 对话
+  - slot: "@kanyun-ai-infra/band-project/layout"
+    id: chat
+    title: 对话
+    pane-left: 对话
+    pane-center: 预览
+    pane-right: 右栏
+    version: header
+  - slot: "@kanyun-ai-infra/band-project/layout"
+    id: board
+    title: 看板
+    pane-left: 看板
+    pane-center: 产物
+    pane-right: 对话
+  - slot: "@kanyun-ai-infra/band-project/layout"
+    id: custom
+    title: 自定义
+    pane-left: 左栏
+    pane-center: 产物
+    pane-right: 右栏

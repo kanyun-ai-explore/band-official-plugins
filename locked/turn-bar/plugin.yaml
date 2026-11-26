@@ -1,0 +1,6 @@
+# 锁定插件：回合栏与过程记录。部署方案（apps/web/band.profiles.yaml）把 turn-bar 角色指派给它，才拿得到 collab。
+entry: dist/index.js
+activation: [project]
+contributes:
+  - slot: "@kanyun-ai-infra/band-project/collab.turn"
+    id: turn-bar

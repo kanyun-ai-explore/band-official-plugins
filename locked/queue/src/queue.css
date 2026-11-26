@@ -1,0 +1,109 @@
+/*
+ * band-queue 的样式（spec §3.6，随模块注入）：AI 队列。
+ * 类名以包名短名 `band-queue` 为前缀；每条规则的优先级最多一个类。颜色只用 Band Design token。
+ * 列表与行用 Band Design 组件类（.qlist / .qitem / .qn / .qt），由宿主保证加载（spec §3.6）。
+ */
+/* 「排队 N 条」按钮：回合栏那一行末尾，长相沿用 Band Design 的 .chip.s-queued */
+.band-queue {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+.band-queue-button {
+  border: 0;
+  cursor: pointer;
+  font: inherit;
+  font-size: var(--fs-meta);
+}
+.band-queue-button:where(:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+/* 面板：贴着按钮弹在正上方，左右由 popoverLeft 给的 left 定；最高 min(50vh, 360px)，列表在里面滚 */
+.band-queue-sheet {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 8px);
+  z-index: 20;
+  width: min(440px, calc(100vw - 32px));
+  max-height: min(50vh, 360px);
+  display: flex;
+  flex-direction: column;
+  border-radius: 12px;
+  background: var(--panel);
+  box-shadow: var(--shadow-pop);
+  padding: 10px 8px 8px;
+  outline: none;
+}
+.band-queue-sheet:where([style*="left"]) {
+  right: auto;
+}
+.band-queue-title {
+  font-weight: 500;
+  padding: 0 8px 6px;
+}
+.band-queue-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+/* 条目是按钮（点开线程）：去掉按钮外观，排版沿用 Band Design 的 .qt */
+.band-queue-entry {
+  background: none;
+  border: 0;
+  padding: 0;
+  text-align: left;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.band-queue-by {
+  color: var(--muted);
+}
+
+/* 本人撤空了队列之后，焦点落在这一行上，离开就消失 */
+.band-queue-cleared {
+  display: inline-block;
+  font-size: var(--fs-meta);
+  color: var(--muted);
+  border-radius: 999px;
+  padding: 2px 10px;
+}
+.band-queue-cleared:where(:focus-visible, :focus) {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+/* 面板关着时，没撤成的提示写在按钮旁边：配色同 ErrorNote，只占一行，不把回合栏顶高；太长单行省略 */
+.band-queue-alert-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  max-width: min(360px, 60vw);
+  margin-left: 6px;
+  padding: 2px 8px;
+  border-radius: 8px;
+  background: var(--bad-soft);
+  color: var(--bad);
+  font-family: var(--mono);
+  font-size: var(--fs-meta);
+  white-space: nowrap;
+}
+.band-queue-alert-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.band-queue-alert-view {
+  flex: none;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}

@@ -66,11 +66,15 @@ band dev @your-team/hello-panel
 |---|---|---|
 | 查看器 | [`viewer-entity`](plugins/viewer-entity) | 结构化条目集合，新版本里同一条目接住意见 |
 | 查看器 | [`viewer-external`](plugins/viewer-external) | 外部文档快照，按文档块提意见，原文改了会标出来 |
+| 协作 | [`queue`](locked/queue) | 排着等交给 Agent 的修改请求（锁定插件） |
+| 协作 | [`turn-bar`](locked/turn-bar) | Agent 这一回合的状态与重试（锁定插件） |
 | 协作 | [`comment-matrix`](plugins/comment-matrix) | 意见 × 版本矩阵 |
 | 流程 | [`params-form`](plugins/params-form) | 阶段开始前的参数表单，可改参数重跑 |
 | 流程 | [`turn-trace`](plugins/turn-trace) | 回合轨迹：一个回合是怎么一步步做出来的 |
 | 项目 | [`artifacts`](plugins/artifacts) | 产物列表 |
+| 项目 | [`activity`](plugins/activity) | 动态 |
 | 项目 | [`memory`](plugins/memory) | 项目设置里的记忆分页 |
+| 项目 | [`layouts`](plugins/layouts) | 项目页的四种布局 |
 
 锁定插件在 `locked/` 下，其余在 `plugins/` 下。这张表只列这次导出了的插件；还没过导出门禁的不在这里。
 
@@ -78,6 +82,7 @@ band dev @your-team/hello-panel
 
 | 我想做 | 先看 |
 |---|---|
+| 做一块和项目联动的面板 | [`activity`](plugins/activity)（纯面板，最短） |
 | 给某个阶段做自己的界面 | [`params-form`](plugins/params-form) |
 
 ## 一个插件长什么样

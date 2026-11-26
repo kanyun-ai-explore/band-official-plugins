@@ -1,0 +1,354 @@
+/*
+ * band-activity 的样式（spec §3.6，随模块注入）：项目动态。
+ * 类名以包名短名 `band-activity` 为前缀；每条规则的优先级最多一个类（状态写在 :where() 里）。颜色只用 Band Design token。
+ */
+/* 放在标签页里时占满面板、内部滚动 */
+.band-activity-pane {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+.band-activity {
+  overflow: auto;
+  overscroll-behavior: contain;
+  min-height: 0;
+  padding: 4px 16px 12px;
+  display: grid;
+  /* 一列、不被长名字或不折行的行撑宽：卡片与版本头都收在栏里 */
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  font-size: var(--fs-dense);
+  align-content: start;
+}
+.band-activity-item {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr);
+  gap: 8px;
+}
+.band-activity-time {
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: var(--fs-caption);
+}
+.band-activity-empty {
+  color: var(--muted);
+}
+/* 有线程的动态是按钮（点开线程）：去掉按钮外观，悬停加下划线 */
+.band-activity-link {
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-align: left;
+  font: inherit;
+}
+.band-activity-link:where(:hover) {
+  text-decoration: underline;
+}
+.band-activity-link:where(:focus-visible) {
+  outline: none;
+  border-radius: 4px;
+  box-shadow: 0 0 0 2px var(--accent);
+}
+/* 「更早」：列表末尾靠左，不占时间列 */
+.band-activity-more {
+  justify-self: start;
+}
+
+/*
+ * 产物右栏的动态：按版本分组。每一版一段，段与段之间靠留白，
+ * 左边一根细竖线把各版的圆点串起来（时间轴，不是分割线）；意见是沉底色的卡片。
+ */
+.band-activity-versions {
+  gap: 18px;
+  padding-top: 8px;
+}
+.band-activity-vgroup {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+}
+.band-activity-vgroup:where(:not(:last-of-type))::before {
+  content: "";
+  position: absolute;
+  top: 18px;
+  bottom: -14px;
+  left: 4px;
+  width: 1.5px;
+  background: var(--rule);
+}
+.band-activity-vhead {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 24px;
+  font-size: var(--fs-row);
+}
+.band-activity-vhead > b {
+  font-weight: 600;
+  white-space: nowrap;
+}
+.band-activity-vdot {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--panel);
+  box-shadow: inset 0 0 0 2px var(--rule-strong);
+}
+.band-activity-vdot:where([data-on]) {
+  background: var(--accent-soft);
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+.band-activity-vchip {
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+.band-activity-vtime {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: var(--fs-meta);
+  font-variant-numeric: tabular-nums;
+}
+/* 悬停或键盘进到这一版时，时刻换成「看这一版」「对比」，行宽不变。
+   平时只是看不见（不是 display: none），按钮仍在 Tab 序列里，键盘一进来就显出；
+   粗指针或窄屏没有悬停，常显，时刻让位。 */
+.band-activity-vacts {
+  display: inline-flex;
+  position: absolute;
+  right: 0;
+  gap: 10px;
+  opacity: 0;
+  pointer-events: none;
+}
+.band-activity-vacts:where(.band-activity-vgroup:hover *, .band-activity-vgroup:focus-within *) {
+  position: static;
+  margin-left: auto;
+  opacity: 1;
+  pointer-events: auto;
+}
+.band-activity-vtime:where(
+    .band-activity-vgroup:hover *,
+    .band-activity-vgroup:focus-within *
+  ):where(:has(+ .band-activity-vacts)) {
+  display: none;
+}
+/* 说明行里的时刻：只在窄屏、时刻让位给「看这一版」时出（缺省规则要在下面的窄屏规则之前） */
+.band-activity-when {
+  display: none;
+}
+
+@media (pointer: coarse), (max-width: 599px) {
+  .band-activity-vacts {
+    position: static;
+    margin-left: auto;
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .band-activity-vtime:where(:has(+ .band-activity-vacts)) {
+    display: none;
+  }
+  /* 时刻让位给动作后挪进说明行，不丢 */
+  .band-activity-when:where(.band-activity-vgroup:has(.band-activity-vacts) *) {
+    display: inline;
+  }
+}
+.band-activity-vlink {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent-text);
+  font: inherit;
+  font-size: var(--fs-meta);
+  cursor: pointer;
+}
+.band-activity-vlink:where(:hover) {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.band-activity-vlink:where(:focus-visible) {
+  outline: none;
+  border-radius: 4px;
+  box-shadow: 0 0 0 2px var(--accent);
+}
+.band-activity-vsub {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--muted);
+  font-size: var(--fs-dense);
+}
+.band-activity-tcard {
+  display: grid;
+  gap: 6px;
+  width: calc(100% - 18px);
+  margin-left: 18px;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--sunk);
+  color: inherit;
+  font: inherit;
+  font-size: var(--fs-ui);
+  text-align: left;
+  cursor: pointer;
+  transition: background var(--sixteenth) var(--ease);
+}
+.band-activity-tcard:where(:hover) {
+  background: var(--fill-2);
+}
+.band-activity-tcard:where(:focus-visible) {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+.band-activity-thead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: var(--fs-meta);
+}
+.band-activity-muted {
+  color: var(--muted);
+}
+.band-activity-tquote {
+  display: -webkit-box;
+  overflow: hidden;
+  line-height: 1.55;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+.band-activity-tsteps {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font-size: var(--fs-meta);
+}
+/* 连线跟着后一步一起折行，不吊在行尾 */
+.band-activity-tstep {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+.band-activity-tline {
+  display: inline-block;
+  width: 10px;
+  height: 1.5px;
+  background: var(--rule-strong);
+}
+.band-activity-rawlog {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--muted);
+  font-size: var(--fs-dense);
+}
+.band-activity-rawlog > :where(li) {
+  display: grid;
+  grid-template-columns: 76px minmax(0, 1fr);
+  gap: 8px;
+}
+.band-activity-rawlog :where(time) {
+  font-family: var(--mono);
+  font-size: var(--fs-caption);
+  font-variant-numeric: tabular-nums;
+}
+
+/*
+ * 项目范围：版本头写产物名（可点，开产物弹窗；长了截断，「第 N 版」不截），
+ * 批准是一行里程碑，收起的地方给一个蓝字链接。
+ */
+.band-activity-art {
+  min-width: 0;
+  overflow: hidden;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.band-activity-art:where(:hover) {
+  text-decoration: underline;
+  text-decoration-color: var(--rule-strong);
+  text-underline-offset: 3px;
+}
+.band-activity-art:where(:focus-visible) {
+  outline: none;
+  border-radius: 4px;
+  box-shadow: 0 0 0 2px var(--accent);
+}
+/* 说明行里一起交出的几份：照常折行，字是墨色 */
+/* 一份产物名和跟在后面的顿号不折开，折行只落在两份之间 */
+.band-activity-art-item {
+  white-space: nowrap;
+}
+.band-activity-art-inline {
+  display: inline;
+  color: var(--ink);
+  font-weight: 500;
+  white-space: normal;
+}
+.band-activity-vn {
+  flex: none;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.band-activity-vhead > :where(.band-activity-vchip, .band-activity-vtime) {
+  flex: none;
+}
+.band-activity-mile {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 22px;
+  color: var(--muted);
+  font-size: var(--fs-dense);
+}
+/* 批准的点是实心绿点，撤回是空心灰点：和版本的空心圈分得开 */
+.band-activity-mdot {
+  background: var(--ok);
+  box-shadow: inset 0 0 0 2px var(--ok);
+}
+.band-activity-mdot:where([data-revoked]) {
+  background: var(--panel);
+  box-shadow: inset 0 0 0 2px var(--rule-strong);
+}
+.band-activity-mtext {
+  min-width: 0;
+}
+.band-activity-fold {
+  justify-self: start;
+  margin-left: 18px;
+}
+.band-activity-indent {
+  padding-left: 18px;
+}
+.band-activity-foot {
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+  padding-left: 18px;
+}
+/* 「更早」是 sm 幽灵按钮：文字和上面的说明行对齐 */
+.band-activity-earlier {
+  margin-left: calc(-1 * var(--control-px-sm));
+}
+.band-activity-rawlog > .band-activity-item {
+  width: 100%;
+}

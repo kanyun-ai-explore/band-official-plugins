@@ -1,0 +1,8 @@
+# 官方布局插件 @kanyun-ai-infra/band-layouts 的夹具工坊：Band 导出门禁按官方身份跑 band check 用，不发布、不进任何真实工坊。
+# 布局插件往专属插槽贡献，只作参考，外部不能改名发布。本目录的插件由命令直接装上，不用写进 views.plugins。
+artifactTypes:
+  demo: { label: 示例产物 }
+roles:
+  owner: { label: 维护者, permissions: [comment, submit-change, confirm, approve] }
+views:
+  layout: flow

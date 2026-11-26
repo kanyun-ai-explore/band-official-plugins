@@ -7,6 +7,21 @@
   "units": [
     {
       "type": "plugin",
+      "id": "queue",
+      "dir": "locked/queue"
+    },
+    {
+      "type": "plugin",
+      "id": "turn-bar",
+      "dir": "locked/turn-bar"
+    },
+    {
+      "type": "plugin",
+      "id": "activity",
+      "dir": "plugins/activity"
+    },
+    {
+      "type": "plugin",
       "id": "artifacts",
       "dir": "plugins/artifacts"
     },
@@ -14,6 +29,11 @@
       "type": "plugin",
       "id": "comment-matrix",
       "dir": "plugins/comment-matrix"
+    },
+    {
+      "type": "plugin",
+      "id": "layouts",
+      "dir": "plugins/layouts"
     },
     {
       "type": "plugin",
